@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday,Zoztyyy❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cairo:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Patrick+Hand&family=Playfair+Display:wght@600;700&family=Tajawal:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --burgundy-main: #6d070b;
+      --burgundy-dark: #520407;
+      --gold-accent: #f3d266;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--burgundy-main);
+      color: #ffffff;
+      font-family: 'Patrick Hand', 'Cairo', cursive, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .font-calligraphy {
+      font-family: 'Alex Brush', 'Great Vibes', cursive;
+    }
+
+    .font-script-bold {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Cormorant Garamond', 'Cairo', serif;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-message-clear {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 600;
+      line-height: 2;
+    }
+
+    /* خلفية موحدة لكل الصفحات ما عدا الأخيرة */
+    .shared-page-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .screen-photo-tint {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(109, 7, 11, 0.72) 0%, rgba(72, 4, 7, 0.86) 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* عناصر عيد ميلاد متحركة في الخلفية */
+    .ambient-bg-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes ambientDrift {
+      0% { transform: translate3d(0, 14px, 0) rotate(-5deg); opacity: 0.16; }
+      50% { transform: translate3d(10px, -16px, 0) rotate(6deg); opacity: 0.28; }
+      100% { transform: translate3d(0, 14px, 0) rotate(-5deg); opacity: 0.16; }
+    }
+
+    .ambient-item {
+      position: absolute;
+      animation: ambientDrift var(--drift-duration, 9.5s) ease-in-out infinite;
+      animation-delay: var(--drift-delay, 0s);
+    }
+
+    /* ظهور الصفحات بأنيميشن */
+    .screen {
+      position: relative;
+      z-index: 1;
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: screenReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes screenReveal {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* أنيميشن ظهور العناصر والصور */
+    @keyframes elementPopUp {
+      from { opacity: 0; transform: translateY(26px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .screen.active .anim-item {
+      opacity: 0;
+      animation: elementPopUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active .delay-1 { animation-delay: 0.12s; }
+    .screen.active .delay-2 { animation-delay: 0.28s; }
+    .screen.active .delay-3 { animation-delay: 0.44s; }
+    .screen.active .delay-4 { animation-delay: 0.6s; }
+
+    /* أنيميشن ظهور كلام الرسالة تدريجيًا (مختفي وبيبان) */
+    @keyframes messageFadeReveal {
+      0% {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    .screen.active .fade-reveal-text p {
+      opacity: 0;
+      animation: messageFadeReveal 1.25s ease forwards;
+    }
+
+    .screen.active .fade-reveal-text p:nth-child(1) { animation-delay: 0.25s; }
+    .screen.active .fade-reveal-text p:nth-child(2) { animation-delay: 0.75s; }
+    .screen.active .fade-reveal-text p:nth-child(3) { animation-delay: 1.25s; }
+    .screen.active .fade-reveal-text p:nth-child(4) { animation-delay: 1.75s; }
+    .screen.active .fade-reveal-text p:nth-child(5) { animation-delay: 2.25s; }
+    .screen.active .fade-reveal-text p:nth-child(6) { animation-delay: 2.75s; }
+    .screen.active .fade-reveal-text p:nth-child(7) { animation-delay: 3.25s; }
+
+    /* الظرف الأحمر بالختم الذهبي */
+    .envelope-wrapper {
+      position: relative;
+      width: min(88vw, 430px);
+      height: min(58vw, 285px);
+      background: linear-gradient(145deg, #7c080d 0%, #5c0408 100%);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), inset 0 0 25px rgba(0, 0, 0, 0.35);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      perspective: 1000px;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.65);
+    }
+
+    .envelope-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, #76080d 0%, #580408 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 2;
+    }
+
+    .envelope-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(250deg, #72070c 0%, #520307 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 2;
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #4d0306 0%, #6f070c 85%, #890b11 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      z-index: 3;
+      filter: drop-shadow(0 -3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .envelope-top {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #8b0c12 0%, #6b060b 75%, #510307 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+    }
+
+    .envelope-wrapper.opening .envelope-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      z-index: 5;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    .envelope-wrapper.opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.25);
+      opacity: 0;
+    }
+
+    .gift-item {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .gift-item:hover {
+      transform: translateY(-8px) scale(1.06);
+    }
+
+    .polaroid-card {
+      background: #ffffff;
+      padding: 12px 12px 34px 12px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: scale(1.05) rotate(0deg) !important;
+      z-index: 20;
+    }
+
+    /* شكل دخول وحركة إبداعي لأربع صور الذكريات فقط */
+    @keyframes creativePhotoDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.84) rotate(var(--tilt, 0deg));
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.03) rotate(var(--tilt, 0deg));
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0px) scale(1) rotate(var(--tilt, 0deg));
+      }
+    }
+
+    @keyframes creativeGentleFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(var(--tilt, 0deg));
+      }
+      50% {
+        transform: translateY(-7px) rotate(calc(var(--tilt, 0deg) + 1.5deg));
+      }
+    }
+
+    .creative-mem-card {
+      --tilt: 0deg;
+      position: relative;
+      background: #fffdf9;
+      padding: 9px 9px 24px 9px;
+      border-radius: 10px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52), 0 0 0 1.5px rgba(243, 210, 102, 0.35);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+
+    .creative-mem-card:nth-child(1) { --tilt: -4deg; }
+    .creative-mem-card:nth-child(2) { --tilt: 4deg; }
+    .creative-mem-card:nth-child(3) { --tilt: -3.5deg; }
+    .creative-mem-card:nth-child(4) { --tilt: 4.5deg; }
+
+    .screen.active .creative-mem-card {
+      animation:
+        creativePhotoDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        creativeGentleFloat 4.8s ease-in-out 0.9s infinite;
+    }
+
+    .screen.active .creative-mem-card:nth-child(1) { animation-delay: 0.15s, 0.95s; }
+    .screen.active .creative-mem-card:nth-child(2) { animation-delay: 0.32s, 1.15s; }
+    .screen.active .creative-mem-card:nth-child(3) { animation-delay: 0.48s, 1.35s; }
+    .screen.active .creative-mem-card:nth-child(4) { animation-delay: 0.64s, 1.55s; }
+
+    .creative-mem-card::after {
+      content: "🎂";
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      font-size: 17px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .creative-mem-card:hover {
+      transform: scale(1.09) rotate(0deg) !important;
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.65), 0 0 16px rgba(243, 210, 102, 0.45);
+      z-index: 30;
+    }
+
+    .clickable-photo {
+      cursor: zoom-in;
+      transition: transform 0.35s ease;
+    }
+
+    .clickable-photo:hover {
+      transform: scale(1.04);
+    }
+
+    /* خلفية بطاقة التورتة المربعة */
+    .gingham-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(90deg, rgba(168, 24, 30, 0.48) 50%, transparent 50%),
+        linear-gradient(rgba(168, 24, 30, 0.48) 50%, transparent 50%);
+      background-size: 38px 38px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes candleFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.96; }
+      35% { transform: scale(1.08, 0.94) rotate(2.5deg); opacity: 1; }
+      70% { transform: scale(0.95, 1.06) rotate(-1.5deg); opacity: 0.92; }
+    }
+
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: candleFlicker 0.65s ease-in-out infinite;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(4px) scale(0.55); opacity: 0; }
+      25% { opacity: 0.72; }
+      100% { transform: translateY(-38px) translateX(8px) scale(1.55); opacity: 0; }
+    }
+
+    .smoke-puff {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: smokeRise 1.7s ease-out forwards;
+    }
+
+    @keyframes sparklePop {
+      0% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+      45% { transform: scale(1.15) rotate(18deg); opacity: 1; }
+      100% { transform: scale(0.8) translateY(-14px) rotate(35deg); opacity: 0; }
+    }
+
+    .cake-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparklePop 1.4s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 45;
+      animation: confettiFall var(--fall-dur, 2.4s) linear forwards;
+    }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .floating-heart {
+      animation: floatHeart 3.8s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: heartBeat 1.3s ease-in-out infinite;
+    }
+    /* شاشة الباسورد في البداية */
+#passwordGate {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(109, 7, 11, 0.92) 0%, rgba(54, 2, 5, 0.97) 100%);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+}
+
+#passwordGate.unlocked {
+  opacity: 0;
+  transform: scale(1.05);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.password-card {
+  width: 100%;
+  max-width: 390px;
+  background: rgba(255, 253, 249, 0.97);
+  color: #6d070b;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(243, 210, 102, 0.55);
+  animation: elementPopUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.password-input {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid rgba(109, 7, 11, 0.25);
+  background: #ffffff;
+  color: #6d070b;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.password-input:focus {
+  border-color: #6d070b;
+  box-shadow: 0 0 0 4px rgba(109, 7, 11, 0.12);
+}
+
+.password-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c080d 0%, #520407 100%);
+  color: #fff7d6;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(82, 4, 7, 0.4);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.password-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.password-error {
+  min-height: 24px;
+  margin-top: 10px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+@keyframes shakeWrong {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.shake-error {
+  animation: shakeWrong 0.35s ease;
+}
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       PASSWORD GATE SCREEN (تظهر في الأول قبل أي حاجة)
+  ========================================================== -->
+  <div id="passwordGate" dir="rtl">
+    <div id="passwordCard" class="password-card">
+      <div class="text-4xl mb-2">🔐</div>
+      <h2 class="font-message-clear text-2xl font-bold text-[#6d070b]">
+        اكتب الباسورد يا زوز
+      </h2>
+      <p class="font-message-clear text-sm text-[#6d070b]/80 mt-1">
+        مفاجأة صغيرة مستنياك جوه ❤️
+      </p>
+
+      <input
+        id="secretPassInput"
+        type="password"
+        class="password-input"
+        placeholder="اكتب الباسورد هنا..."
+        autocomplete="off"
+      />
+
+      <button type="button" onclick="checkSitePassword()" class="password-btn">
+        افتح المفاجأة ✨
+      </button>
+
+      <div id="passwordErrorMsg" class="password-error"></div>
+    </div>
+  </div>
+
+  <!-- عناصر عيد ميلاد متحركة في الخلفية -->
+  <div id="ambientBgLayer" class="ambient-bg-layer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SCREEN 1: OPENING ENVELOPE SCREEN (الخلفية الموحدة bg.jpg)
+  ========================================================== -->
+  <section id="screen-envelope" class="screen active flex-col items-center justify-center px-4 py-10 text-center">
+    <img src="./images/bg.jpg" alt="" aria-hidden="true" class="shared-page-bg" />
+    <div class="screen-photo-tint" aria-hidden="true"></div>
+
+    <!-- عدّلي العنوان هنا -->
+    <h1 class="anim-item delay-1 font-calligraphy text-5xl sm:text-6xl md:text-7xl text-white mb-8 sm:mb-10 tracking-wide drop-shadow-md">
+      Happy Birthday Ya Zoztyyy🎂
+    </h1>
+
+    <div id="envelopeBtn" class="anim-item delay-2 envelope-wrapper select-none" role="button" tabindex="0" aria-label="Open envelope">
+      <div class="envelope-left"></div>
+      <div class="envelope-right"></div>
+      <div class="envelope-bottom"></div>
+      <div class="envelope-top"></div>
+
+      <div class="wax-seal">
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <defs>
+            <radialGradient id="goldWaxGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff3c4" />
+              <stop offset="40%" stop-color="#e5c158" />
+              <stop offset="80%" stop-color="#b88b28" />
+              <stop offset="100%" stop-color="#8a6214" />
+            </radialGradient>
+            <radialGradient id="goldInnerGrad" cx="65%" cy="65%" r="65%">
+              <stop offset="0%" stop-color="#f6df8c" />
+              <stop offset="70%" stop-color="#c69932" />
+              <stop offset="100%" stop-color="#966c19" />
+            </radialGradient>
+          </defs>
+          <path d="M60,6 C72,5 84,10 93,17 C103,24 111,34 114,46 C117,58 115,71 109,82 C103,94 93,104 81,110 C69,115 55,116 42,112 C29,108 18,99 11,87 C5,75 4,61 7,48 C10,35 18,23 28,15 C38,8 48,7 60,6 Z" fill="url(#goldWaxGrad)" />
+          <circle cx="60" cy="60" r="42" fill="none" stroke="#9b721c" stroke-width="3.5" opacity="0.75" />
+          <circle cx="60" cy="60" r="39" fill="url(#goldInnerGrad)" stroke="#fae69e" stroke-width="1.5" />
+          <g fill="none" stroke="#fff7d6" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+            <path d="M48,78 C52,65 56,52 62,38" />
+            <path d="M55,64 C47,62 43,55 46,50 C52,51 56,57 55,64 Z" fill="#fff7d6" fill-opacity="0.35" />
+            <path d="M58,53 C66,51 71,45 68,40 C62,40 58,46 58,53 Z" fill="#fff7d6" fill-opacity="0.35" />
+            <path d="M52,73 C60,74 66,69 65,63 C59,62 54,67 52,73 Z" fill="#fff7d6" fill-opacity="0.35" />
+            <circle cx="64" cy="36" r="4" fill="#fff7d6" fill-opacity="0.5" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- عدّلي الجملة اللي تحت الظرف هنا -->
+    <p class="anim-item delay-3 mt-7 text-xl sm:text-2xl italic font-serif-elegant text-white/95 tracking-wide animate-pulse">
+      tap the envelope for your birthday surprise... 🎈
+    </p>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: GIFTS FOR YOU MENU (الخلفية الموحدة bg.jpg)
+  ========================================================== -->
+  <section id="screen-gifts" class="screen flex-col items-center justify-center px-4 py-12 text-center">
+    <img src="./images/bg.jpg" alt="" aria-hidden="true" class="shared-page-bg" />
+    <div class="screen-photo-tint" aria-hidden="true"></div>
+
+    <!-- عدّلي عنوان الهدايا هنا -->
+    <h2 class="anim-item delay-1 font-script-bold text-5xl sm:text-6xl md:text-7xl text-white mb-14 sm:mb-16 drop-shadow">
+      Gifts for you
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-16 max-w-4xl w-full items-center justify-items-center">
+      <!-- Gift 1: Message -->
+      <div onclick="navigateTo('screen-message')" class="anim-item delay-2 gift-item flex flex-col items-center group" role="button" tabindex="0">
+        <div class="w-36 h-32 flex items-center justify-center mb-4">
+          <svg viewBox="0 0 160 125" class="w-full h-full drop-shadow-xl transform -rotate-6 group-hover:rotate-0 transition-transform duration-300">
+            <rect x="10" y="15" width="140" height="95" rx="6" fill="#dfd3c8" stroke="#cbbba9" stroke-width="2" />
+            <path d="M10,15 L80,68 L150,15" fill="#ede4db" stroke="#c7b6a4" stroke-width="2" />
+            <path d="M10,110 L65,60 M150,110 L95,60" stroke="#cbbba9" stroke-width="2" />
+            <circle cx="80" cy="66" r="14" fill="#a83238" />
+            <circle cx="80" cy="66" r="10" fill="none" stroke="#7d1f24" stroke-width="1.5" />
+            <path d="M76,65 C76,62 80,62 80,65 C80,62 84,62 84,65 C84,68 80,71 80,71 C80,71 76,68 76,65 Z" fill="#d96b70" />
+          </svg>
+        </div>
+        <span class="font-serif-elegant text-2xl text-white/95 tracking-wide">Message</span>
+      </div>
+
+      <!-- Gift 2: Memories -->
+      <div onclick="navigateTo('screen-memories')" class="anim-item delay-3 gift-item flex flex-col items-center group" role="button" tabindex="0">
+        <div class="w-36 h-36 flex items-center justify-center mb-2">
+          <svg viewBox="0 0 150 160" class="w-full h-full drop-shadow-xl">
+            <circle cx="44" cy="32" r="16" fill="#8b5a3c" />
+            <circle cx="44" cy="32" r="9" fill="#d89b7a" />
+            <circle cx="106" cy="32" r="16" fill="#8b5a3c" />
+            <circle cx="106" cy="32" r="9" fill="#d89b7a" />
+            <ellipse cx="42" cy="136" rx="15" ry="18" fill="#8b5a3c" />
+            <ellipse cx="42" cy="138" rx="9" ry="11" fill="#f3b6c2" />
+            <ellipse cx="108" cy="136" rx="15" ry="18" fill="#8b5a3c" />
+            <ellipse cx="108" cy="138" rx="9" ry="11" fill="#f3b6c2" />
+            <ellipse cx="75" cy="105" rx="36" ry="38" fill="#9c6644" />
+            <circle cx="75" cy="52" r="32" fill="#9c6644" />
+            <ellipse cx="75" cy="59" rx="14" ry="11" fill="#e6ccb2" />
+            <ellipse cx="75" cy="55" rx="5" ry="3.5" fill="#3d2314" />
+            <path d="M70,62 Q75,66 80,62" fill="none" stroke="#3d2314" stroke-width="2" stroke-linecap="round" />
+            <circle cx="62" cy="47" r="3.5" fill="#2b180d" />
+            <circle cx="88" cy="47" r="3.5" fill="#2b180d" />
+            <circle cx="63" cy="46" r="1.2" fill="#ffffff" />
+            <circle cx="89" cy="46" r="1.2" fill="#ffffff" />
+            <path d="M75,124 C75,124 44,104 44,85 C44,74 53,68 62,68 C68,68 73,72 75,77 C77,72 82,68 88,68 C97,68 106,74 106,85 C106,104 75,124 75,124 Z" fill="#f497b6" />
+            <ellipse cx="43" cy="95" rx="11" ry="14" transform="rotate(-25 43 95)" fill="#8b5a3c" />
+            <ellipse cx="107" cy="95" rx="11" ry="14" transform="rotate(25 107 95)" fill="#8b5a3c" />
+          </svg>
+        </div>
+        <span class="font-serif-elegant text-2xl text-white/95 tracking-wide">Memories</span>
+      </div>
+
+      <!-- Gift 3: Cake -->
+      <div onclick="navigateTo('screen-cake')" class="anim-item delay-4 gift-item flex flex-col items-center group" role="button" tabindex="0">
+        <div class="w-36 h-36 flex items-center justify-center mb-2">
+          <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-xl">
+            <ellipse cx="80" cy="134" rx="58" ry="11" fill="#f3e5d0" stroke="#cbbba9" stroke-width="2" />
+            <ellipse cx="80" cy="131" rx="48" ry="8" fill="#e6ccb2" />
+            <rect x="34" y="84" width="92" height="46" rx="10" fill="#8b1118" stroke="#6d070b" stroke-width="2" />
+            <path d="M34,88 Q46,102 58,88 Q70,103 82,88 Q94,102 106,88 Q116,99 126,88 L126,78 Q126,68 114,68 L46,68 Q34,68 34,78 Z" fill="#fdf6ec" />
+            <circle cx="52" cy="108" r="3.5" fill="#ffb3c6" />
+            <circle cx="80" cy="112" r="3.5" fill="#fff3b0" />
+            <circle cx="108" cy="108" r="3.5" fill="#ffb3c6" />
+            <circle cx="62" cy="74" r="6" fill="#d90429" />
+            <circle cx="98" cy="74" r="6" fill="#d90429" />
+            <rect x="55" y="42" width="7" height="26" rx="2" fill="#fff3b0" stroke="#e5c158" stroke-width="1.2" />
+            <rect x="77" y="36" width="7" height="32" rx="2" fill="#f497b6" stroke="#d96b70" stroke-width="1.2" />
+            <rect x="99" y="42" width="7" height="26" rx="2" fill="#fff3b0" stroke="#e5c158" stroke-width="1.2" />
+            <path d="M58.5,24 C53,31 54,39 58.5,39 C63,39 64,31 58.5,24 Z" fill="#ff9f1c" />
+            <path d="M58.5,29 C56,33 56.5,37 58.5,37 C60.5,37 61,33 58.5,29 Z" fill="#fff3b0" />
+            <path d="M80.5,17 C74.5,25 75.5,33 80.5,33 C85.5,33 86.5,25 80.5,17 Z" fill="#ff9f1c" />
+            <path d="M80.5,23 C78,27 78.5,31 80.5,31 C82.5,31 83,27 80.5,23 Z" fill="#fff3b0" />
+            <path d="M102.5,24 C97,31 98,39 102.5,39 C107,39 108,31 102.5,24 Z" fill="#ff9f1c" />
+            <path d="M102.5,29 C100,33 100.5,37 102.5,37 C104.5,37 105,33 102.5,29 Z" fill="#fff3b0" />
+          </svg>
+        </div>
+        <span class="font-serif-elegant text-2xl text-white/95 tracking-wide">Cake</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 3: MESSAGE SCREEN (الخلفية الموحدة bg.jpg)
+  ========================================================== -->
+  <section id="screen-message" class="screen flex-col items-center px-4 sm:px-8 py-12 sm:py-16">
+    <img src="./images/bg.jpg" alt="" aria-hidden="true" class="shared-page-bg" />
+    <div class="screen-photo-tint" aria-hidden="true"></div>
+
+    <div class="relative max-w-3xl w-full flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 mb-12 pt-4">
+      <div class="hidden sm:block floating-heart -mr-4 mt-20 z-10">
+        <svg width="95" height="150" viewBox="0 0 100 160">
+          <path d="M68,55 C68,55 42,36 42,20 C42,11 49,6 56,6 C61,6 65,9 68,13 C71,9 75,6 80,6 C87,6 94,11 94,20 C94,36 68,55 68,55 Z" fill="#e57373" />
+          <path d="M68,55 Q60,95 52,145" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.8" />
+          <path d="M32,88 C32,88 12,73 12,61 C12,54 17,50 22,50 C26,50 29,52 32,55 C35,52 38,50 42,50 C47,50 52,54 52,61 C52,73 32,88 32,88 Z" fill="#ef9a9a" />
+          <path d="M32,88 Q38,118 48,148" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.8" />
+        </svg>
+      </div>
+
+      <!-- الصورة الأولى في صفحة الرسالة: msg1.jpg -->
+      <div class="anim-item delay-1 polaroid-card w-60 sm:w-64 transform -rotate-3 z-10">
+        <div class="w-full h-64 overflow-hidden bg-neutral-200">
+          <img
+            src="./images/msg1.jpg"
+            alt=""
+            class="clickable-photo w-full h-full object-cover"
+            onclick="openLightbox(this.src)"
+          />
+        </div>
+      </div>
+
+      <!-- الصورة الثانية في صفحة الرسالة: msg2.jpg -->
+      <div class="anim-item delay-2 polaroid-card w-60 sm:w-64 transform rotate-2 sm:mt-10 z-10">
+        <div class="w-full h-64 overflow-hidden bg-neutral-200">
+          <img
+            src="./images/msg2.jpg"
+            alt=""
+            class="clickable-photo w-full h-full object-cover"
+            onclick="openLightbox(this.src)"
+          />
+        </div>
+      </div>
+
+      <div class="hidden sm:block floating-heart -ml-4 -mt-12 z-10" style="animation-delay: 1.4s;">
+        <svg width="105" height="160" viewBox="0 0 110 160">
+          <path d="M42,58 C42,58 14,37 14,20 C14,10 22,4 30,4 C35,4 39,7 42,11 C45,7 49,4 54,4 C62,4 70,10 70,20 C70,37 42,58 42,58 Z" fill="#ef9a9a" />
+          <path d="M42,58 Q48,98 40,145" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.8" />
+          <path d="M78,92 C78,92 58,77 58,65 C58,58 63,54 68,54 C72,54 75,56 78,59 C81,56 84,54 88,54 C93,54 98,58 98,65 C98,77 78,92 78,92 Z" fill="#e57373" />
+          <path d="M78,92 Q66,120 46,148" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.8" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- نص الرسالة (يظهر تدريجيًا كأنه مختفي وبيبان) -->
+    <div class="max-w-2xl w-full text-center space-y-6 px-2 sm:px-6">
+      <div class="fade-reveal-text font-message-clear text-base sm:text-lg text-white/95 space-y-6" dir="rtl">
+        <p>
+          هااي يا زوز أول حاجة أنا عارفة إني متأخرة شهر كامل، ومش عارفة أقولك إيه على التأخير ده 😂 بس انت قلبك ابيض يعني وعملتلك حاجه كريتيف اهو تعويضا عن التأخير 😂
+        </p>
+        <p>
+          كل سنة وإنت طيب يا زوز ويا رب تكون سنة حلوة عليك وتحقق فيها كل اللي نفسك فيه وتفضل دايمًا مبسوط وناجح ومرتاح و وسط كل الناس اللي بتحبهم وبيحبوك وعقبال العمر كله ويبعد عنك كل شر يارب واشوفك دايما احسن حد في الدنيا❤️
+        </p>
+        <p>
+          أنا بجد مش عارفة أقولك اي بس حابة أشكرك على حاجات كتير على وقفتك جنبي وعلى إنك دايمًا بتستحملني في كل وقت وعلى إنك بتسمعني وبتسمع رغيي التافهه ده 😂 وعلى كل مرة كنت بتبقى موجود فيها وقت ما أحتاجك❤️
+        </p>
+        <p>
+          انت حقيقي انضف واجمل شخص عرفته في حياتي وجدع وطيب وحنين وقد اي تحفة والله ومهما عدى وقت ومهما حاجات كتير اتغيرت إنت لسه زي ما إنت ويبخت اي حد انت في حياته
+        </p>
+        <p>
+          بحب كلامنا وببقى مبسوطة أوي واحنا بنتكلم أو لما بننزل سوا وبحب تفاصيل كتير يمكن انت متاخدش بالك منها أصلًا وبحب اني دايما بكون معاك على طبيعتي ومهما بعدنا بنرجع نتكلم اكننا كنا سوا امبارح مثلا ومش عارفة أشرحلك قد إيه أنا ممتنه ليك ولوجودك في حياتي وقد ايه في حاجات كتير حلوة حصلت بينا أنا لسه فاكراها ومش بنساها عمري ما شوفت منك غير كل خير ومتأكده اني مش هشوف منك غير خير يا احن حد في العالمممم والله ، كل مره بتأكد مليون في الميه ان وجودك اهم حاجة في حياتي❤️
+        </p>
+        <p>
+          مش عارفة أقول إيه تاني غير إني بتمنالك كل الخير من قلبي ونفسي أشوفك دايمًا مبسوط وناجح ومحقق كل اللي بتتمناه❤️
+        </p>
+        <p>
+          كل سنة وإنت طيب يا زوز، ويا رب أيامك كلها تبقى حلوة، وتفضل دايمًا بخير❤️
+        </p>
+      </div>
+
+      <div class="pt-6 pb-4">
+        <button onclick="navigateTo('screen-gifts')" class="text-2xl sm:text-3xl font-serif-elegant underline underline-offset-8 text-white/95 hover:text-white transition cursor-pointer">
+          Back
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 4: MEMORIES MADE WITH YOU SCREEN (أربع صور بس بشكل إبداعي + الخلفية الموحدة bg.jpg)
+  ========================================================== -->
+  <section id="screen-memories" class="screen flex-col items-center justify-center w-full px-4 sm:px-8 py-12 sm:py-16">
+    <img src="./images/bg.jpg" alt="" aria-hidden="true" class="shared-page-bg" />
+    <div class="screen-photo-tint" aria-hidden="true"></div>
+
+    <!-- عدّلي عنوان الذكريات هنا -->
+    <h2 class="anim-item delay-1 font-calligraphy text-5xl sm:text-6xl md:text-7xl text-white mb-10 text-center drop-shadow">
+      Memories Made With You ✨
+    </h2>
+
+    <div class="relative max-w-4xl w-full flex flex-col lg:flex-row items-center justify-center gap-8">
+      <!-- الأربع صور بشكل إبداعي مائل ومتحرك: mem1.jpg لحد mem4.jpg -->
+      <div class="grid grid-cols-2 gap-5 sm:gap-6 z-20">
+        <div class="creative-mem-card">
+          <img src="./images/mem1.jpg" alt="" class="clickable-photo w-32 sm:w-36 h-36 sm:h-40 object-cover rounded-md" onclick="openLightbox(this.src)" />
+        </div>
+        <div class="creative-mem-card">
+          <img src="./images/mem2.jpg" alt="" class="clickable-photo w-32 sm:w-36 h-36 sm:h-40 object-cover rounded-md" onclick="openLightbox(this.src)" />
+        </div>
+        <div class="creative-mem-card">
+          <img src="./images/mem3.jpg" alt="" class="clickable-photo w-32 sm:w-36 h-36 sm:h-40 object-cover rounded-md" onclick="openLightbox(this.src)" />
+        </div>
+        <div class="creative-mem-card">
+          <img src="./images/mem4.jpg" alt="" class="clickable-photo w-32 sm:w-36 h-36 sm:h-40 object-cover rounded-md" onclick="openLightbox(this.src)" />
+        </div>
+      </div>
+
+      <!-- البطاقة البيضاء في صفحة الذكريات -->
+      <div class="anim-item delay-3 relative bg-white text-[#6d070b] max-w-md w-full px-7 sm:px-10 py-10 sm:py-12 rounded-xl shadow-2xl z-10">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 ml-auto -mt-5 -mr-3 mb-2">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+            <path d="M60,60 C45,25 75,10 85,38 C92,58 72,62 60,60 Z" fill="#590509" />
+            <path d="M60,60 C95,45 110,75 82,85 C62,92 58,72 60,60 Z" fill="#6e070c" />
+            <path d="M60,60 C75,95 45,110 35,82 C28,62 48,58 60,60 Z" fill="#470306" />
+            <path d="M60,60 C25,75 10,45 38,35 C58,28 62,48 60,60 Z" fill="#7d090f" />
+            <path d="M60,60 Q78,42 88,32" stroke="#d97782" stroke-width="2" fill="none" />
+            <circle cx="88" cy="32" r="3" fill="#f9d86a" />
+          </svg>
+        </div>
+
+        <!-- نص الذكريات -->
+        <div class="fade-reveal-text font-message-clear text-base sm:text-lg leading-relaxed space-y-5 text-center text-[#6d070b]" dir="rtl">
+          <p>
+            كان نفسي يبقى معايا كل صورنا القديمة واحطهم بس فدانا المهم ان اول صورة لينا سوا واقرب صورة لقلبي لسه موجودة بعيدا عن شكلي اكيد 😂❤️❤️ كل ما بشوف صورنا بفتكر قد ايه كنت مبسوطة وقتها حقيقي شكرا من كل قلبي❤️
+          </p>
+        </div>
+
+        <div class="w-20 h-20 sm:w-24 sm:h-24 -mb-8 -ml-4 mt-3">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+            <path d="M60,60 C45,25 75,10 85,38 C92,58 72,62 60,60 Z" fill="#590509" />
+            <path d="M60,60 C95,45 110,75 82,85 C62,92 58,72 60,60 Z" fill="#6e070c" />
+            <path d="M60,60 C75,95 45,110 35,82 C28,62 48,58 60,60 Z" fill="#470306" />
+            <path d="M60,60 C25,75 10,45 38,35 C58,28 62,48 60,60 Z" fill="#7d090f" />
+            <path d="M60,60 Q42,42 32,32" stroke="#d97782" stroke-width="2" fill="none" />
+            <circle cx="32" cy="32" r="3" fill="#f9d86a" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="navigateTo('screen-gifts')" class="relative z-20 mt-10 text-2xl sm:text-3xl font-serif-elegant underline underline-offset-8 text-white/95 hover:text-white transition cursor-pointer">
+      Back
+    </button>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 5: BIRTHDAY CAKE SCREEN (الخلفية الموحدة bg.jpg)
+  ========================================================== -->
+  <section id="screen-cake" class="screen flex-col items-center justify-center px-4 sm:px-8 py-12">
+    <img src="./images/bg.jpg" alt="" aria-hidden="true" class="shared-page-bg" />
+    <div class="screen-photo-tint" aria-hidden="true"></div>
+
+    <div class="anim-item delay-1 relative max-w-3xl w-full p-5 sm:p-10 gingham-bg">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 ml-auto -mt-10 -mr-8 sm:-mr-12 mb-1">
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <path d="M78,12 L84,26 L99,27 L88,37 L91,52 L78,44 L65,52 L68,37 L57,27 L72,26 Z" fill="#5c060a" />
+          <path d="M46,38 L51,49 L63,50 L54,58 L56,70 L46,64 L36,70 L38,58 L29,50 L41,49 Z" fill="#430306" />
+          <path d="M84,54 L88,63 L98,64 L90,71 L92,81 L84,76 L76,81 L78,71 L70,64 L80,63 Z" fill="#73080d" />
+        </svg>
+      </div>
+
+      <div class="relative bg-white text-[#6d070b] px-6 sm:px-12 py-10 sm:py-12 shadow-md">
+        <!-- نص التورتة فوق التورتة -->
+        <div class="fade-reveal-text font-message-clear text-lg sm:text-xl leading-relaxed space-y-5 text-center text-[#6d070b]" dir="rtl">
+          <p>
+            عارف انها حاجه عبيطة اكيد بس يلا اتمنى امنية وطفي الشمع😂❤️ويارب كل حلم في قلبك يتحقق وربنا يراضيك ويفرحك دايما ❤️
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-col items-center">
+          <button
+            id="cakeInteractiveBtn"
+            type="button"
+            onclick="blowOutCandles()"
+            aria-label="Blow out the birthday candles"
+            class="group relative w-56 sm:w-64 h-48 focus:outline-none cursor-pointer transition-transform duration-300 hover:scale-105"
+          >
+            <svg viewBox="0 0 240 200" class="w-full h-full overflow-visible drop-shadow-md">
+              <defs>
+                <radialGradient id="flameGlow" cx="50%" cy="65%" r="55%">
+                  <stop offset="0%" stop-color="#fff8d6" />
+                  <stop offset="45%" stop-color="#ffb703" />
+                  <stop offset="100%" stop-color="#fb5607" />
+                </radialGradient>
+              </defs>
+
+              <ellipse cx="120" cy="176" rx="92" ry="15" fill="#f3e5d0" stroke="#d5c2a8" stroke-width="2" />
+              <ellipse cx="120" cy="172" rx="76" ry="11" fill="#e6ccb2" />
+
+              <rect x="52" y="114" width="136" height="56" rx="12" fill="#8b1118" stroke="#6d070b" stroke-width="2" />
+              <path d="M52,120 Q70,138 88,120 Q106,140 124,120 Q142,138 160,120 Q174,134 188,120 L188,104 Q188,92 172,92 L68,92 Q52,92 52,104 Z" fill="#fff5e6" stroke="#ead7be" stroke-width="1.5" />
+
+              <circle cx="76" cy="146" r="4" fill="#ffb3c6" />
+              <circle cx="104" cy="152" r="4" fill="#fff3b0" />
+              <circle cx="136" cy="148" r="4" fill="#ffb3c6" />
+              <circle cx="164" cy="144" r="4" fill="#fff3b0" />
+              <circle cx="86" cy="98" r="7" fill="#d90429" />
+              <circle cx="154" cy="98" r="7" fill="#d90429" />
+
+              <rect x="82" y="54" width="9" height="38" rx="3" fill="#fff3b0" stroke="#d4af37" stroke-width="1.4" />
+              <rect x="115.5" y="46" width="9" height="46" rx="3" fill="#f497b6" stroke="#c96485" stroke-width="1.4" />
+              <rect x="149" y="54" width="9" height="38" rx="3" fill="#fff3b0" stroke="#d4af37" stroke-width="1.4" />
+
+              <g id="cakeFlamesGroup">
+                <path class="candle-flame" d="M86.5,31 C79,41 80.5,52 86.5,52 C92.5,52 94,41 86.5,31 Z" fill="url(#flameGlow)" />
+                <path class="candle-flame" d="M120,22 C112,33 113.5,44 120,44 C126.5,44 128,33 120,22 Z" fill="url(#flameGlow)" />
+                <path class="candle-flame" d="M153.5,31 C146,41 147.5,52 153.5,52 C159.5,52 161,41 153.5,31 Z" fill="url(#flameGlow)" />
+              </g>
+
+              <g id="cakeEffectsGroup"></g>
+            </svg>
+          </button>
+
+          <button
+            id="blowCandlesBtn"
+            type="button"
+            onclick="blowOutCandles()"
+            class="mt-2 px-6 py-2 rounded-full bg-[#6d070b] hover:bg-[#8a0c12] text-white font-message-clear text-base tracking-wide transition shadow cursor-pointer"
+          >
+            اطفي الشمع 🎂
+          </button>
+
+          <!-- عدّلي جملة الأمنية تحت التورتة هنا -->
+          <p id="cakeWishStatus" class="mt-3 font-message-clear text-base text-[#8b1118] min-h-[1.75rem]">
+            دوس على التورتة أو الزرار عشان تطفي الشمع...
+          </p>
+        </div>
+      </div>
+
+      <div class="w-24 h-24 sm:w-28 sm:h-28 -mb-10 -ml-6 sm:-ml-12 mt-2">
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <path d="M40,58 L46,72 L61,73 L50,83 L53,98 L40,90 L27,98 L30,83 L19,73 L34,72 Z" fill="#5c060a" />
+          <path d="M74,34 L79,45 L91,46 L82,54 L84,66 L74,60 L64,66 L66,54 L57,46 L69,45 Z" fill="#430306" />
+          <path d="M76,78 L80,87 L90,88 L82,95 L84,105 L76,100 L68,105 L70,95 L62,88 L72,87 Z" fill="#73080d" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="mt-9 flex items-center justify-center gap-10">
+      <button onclick="navigateTo('screen-gifts')" class="text-2xl sm:text-3xl font-serif-elegant underline underline-offset-8 text-white/95 hover:text-white transition cursor-pointer">
+        Back
+      </button>
+      <button onclick="navigateTo('screen-final')" class="text-2xl sm:text-3xl font-serif-elegant underline underline-offset-8 text-white/95 hover:text-white transition cursor-pointer">
+        Next
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 6: FINAL PAGE (الصورة final.jpg بالعرض كله وفوقيها HAPPY BIRTHDAY + قلب)
+  ========================================================== -->
+  <section id="screen-final" class="screen flex-col items-center justify-end w-full min-h-screen relative overflow-hidden">
+    <img
+      src="./images/final.jpg"
+      alt=""
+      class="anim-item delay-1 fixed inset-0 w-full h-full object-cover z-0"
+    />
+
+    <div class="fixed inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none z-10"></div>
+
+    <div class="relative z-20 w-full px-4 pb-12 sm:pb-16 text-center flex flex-col items-center">
+      <!-- عدّلي العبارة الختامية هنا -->
+      <h1 class="anim-item delay-2 font-editorial font-bold text-4xl sm:text-6xl md:text-7xl tracking-[0.12em] text-white uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+        HAPPY BIRTHDAY <span class="heart-beat text-red-500">♥</span>
+      </h1>
+
+      <button onclick="navigateTo('screen-gifts')" class="anim-item delay-3 mt-6 text-xl font-serif-elegant underline underline-offset-8 text-white/90 hover:text-white transition cursor-pointer drop-shadow">
+        Back to Gifts
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PHOTO LIGHTBOX MODAL (تكبير الصورة عند الضغط عليها)
+  ========================================================== -->
+  <div id="photoLightbox" onclick="closeLightbox()" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4 cursor-zoom-out">
+    <img id="lightboxImage" src="" alt="" class="max-w-full max-h-[88vh] object-contain shadow-2xl border-4 border-white" />
+  </div>
+
+  <script>
+    function navigateTo(screenId) {
+      const target = document.getElementById(screenId);
+      if (!target) return;
+
+      document.querySelectorAll('.screen').forEach((sec) => {
+        sec.classList.remove('active');
+      });
+
+      void target.offsetWidth;
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const envelopeBtn = document.getElementById('envelopeBtn');
+    function handleEnvelopeOpen() {
+      if (!envelopeBtn) return;
+      envelopeBtn.classList.add('opening');
+      setTimeout(() => {
+        navigateTo('screen-gifts');
+        setTimeout(() => envelopeBtn.classList.remove('opening'), 450);
+      }, 650);
+    }
+
+    if (envelopeBtn) {
+      envelopeBtn.addEventListener('click', handleEnvelopeOpen);
+    }
+
+    let candlesBlown = false;
+    function spawnConfettiBurst() {
+      const colors = ['#ffd166', '#ff758f', '#ffffff', '#ffb703', '#ffccd5'];
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty('--fall-dur', `${(1.8 + Math.random() * 1.4).toFixed(2)}s`);
+        piece.style.animationDelay = `${(Math.random() * 0.45).toFixed(2)}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3500);
+      }
+    }
+
+    function blowOutCandles() {
+      const flamesGroup = document.getElementById('cakeFlamesGroup');
+      const effectsGroup = document.getElementById('cakeEffectsGroup');
+      const btn = document.getElementById('blowCandlesBtn');
+      const status = document.getElementById('cakeWishStatus');
+
+      if (!candlesBlown) {
+        candlesBlown = true;
+        if (flamesGroup) flamesGroup.style.display = 'none';
+        if (effectsGroup) {
+          effectsGroup.innerHTML = `
+            <circle class="smoke-puff" cx="86.5" cy="48" r="5" fill="#e5e7eb" style="animation-delay:0s" />
+            <circle class="smoke-puff" cx="89" cy="42" r="6" fill="#d1d5db" style="animation-delay:0.25s" />
+            <circle class="smoke-puff" cx="120" cy="40" r="5.5" fill="#e5e7eb" style="animation-delay:0.1s" />
+            <circle class="smoke-puff" cx="123" cy="34" r="6.5" fill="#d1d5db" style="animation-delay:0.35s" />
+            <circle class="smoke-puff" cx="153.5" cy="48" r="5" fill="#e5e7eb" style="animation-delay:0.2s" />
+            <circle class="smoke-puff" cx="156" cy="42" r="6" fill="#d1d5db" style="animation-delay:0.45s" />
+            <path class="cake-sparkle" d="M68,78 L71,85 L78,88 L71,91 L68,98 L65,91 L58,88 L65,85 Z" fill="#ffb703" />
+            <path class="cake-sparkle" d="M172,76 L175,83 L182,86 L175,89 L172,96 L169,89 L162,86 L169,83 Z" fill="#ff758f" />
+          `;
+        }
+        spawnConfettiBurst();
+        if (btn) btn.textContent = 'ولّع الشمع تاني ✨';
+        if (status) status.textContent = '✨ كل سنة وأنت طيب.. يا رب كل أمنياتك تتحقق ✨';
+      } else {
+        candlesBlown = false;
+        if (flamesGroup) flamesGroup.style.display = '';
+        if (effectsGroup) effectsGroup.innerHTML = '';
+        if (btn) btn.textContent = 'اطفي الشمع 🎂';
+        if (status) status.textContent = 'دوس على التورتة أو الزرار عشان تطفي الشمع...';
+      }
+    }
+
+    function openLightbox(src) {
+      const lightbox = document.getElementById('photoLightbox');
+      const img = document.getElementById('lightboxImage');
+      if (!lightbox || !img) return;
+      img.src = src;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('photoLightbox');
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    // عناصر عيد ميلاد متحركة في الخلفية (تورتات، بالونات، هدايا)
+    (function renderAmbientBackground() {
+      const layer = document.getElementById('ambientBgLayer');
+      if (!layer) return;
+      const items = [
+        { type: 'cake', left: '6%', top: '12%', size: 42, dur: '10s', delay: '0s' },
+        { type: 'balloon', left: '17%', top: '32%', size: 34, dur: '8.8s', delay: '1.1s' },
+        { type: 'gift', left: '29%', top: '15%', size: 30, dur: '9.4s', delay: '2.2s' },
+        { type: 'cake', left: '84%', top: '14%', size: 46, dur: '11s', delay: '0.8s' },
+        { type: 'balloon', left: '74%', top: '36%', size: 34, dur: '9.2s', delay: '1.9s' },
+        { type: 'gift', left: '90%', top: '56%', size: 32, dur: '8.8s', delay: '3.1s' },
+        { type: 'cake', left: '10%', top: '68%', size: 40, dur: '10.5s', delay: '2.1s' },
+        { type: 'balloon', left: '24%', top: '84%', size: 34, dur: '9.6s', delay: '0.5s' },
+        { type: 'gift', left: '68%', top: '78%', size: 30, dur: '10s', delay: '1.5s' },
+        { type: 'cake', left: '82%', top: '86%', size: 44, dur: '11.2s', delay: '2.7s' }
+      ];
+
+      items.forEach((it) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'ambient-item';
+        wrapper.style.left = it.left;
+        wrapper.style.top = it.top;
+        wrapper.style.width = `${it.size}px`;
+        wrapper.style.height = `${it.size}px`;
+        wrapper.style.setProperty('--drift-duration', it.dur);
+        wrapper.style.setProperty('--drift-delay', it.delay);
+
+        if (it.type === 'cake') {
+          wrapper.innerHTML = `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="14" y="34" width="36" height="18" rx="5" fill="#ffd6e0" /><path d="M14,37 Q23,45 32,37 Q41,45 50,37 L50,30 Q50,25 44,25 L20,25 Q14,25 14,30 Z" fill="#fff8ee" /><line x1="32" y1="14" x2="32" y2="25" stroke="#ffe599" stroke-width="3" stroke-linecap="round" /><circle cx="32" cy="10" r="3.5" fill="#ffbe0b" /></svg>`;
+        } else if (it.type === 'balloon') {
+          wrapper.innerHTML = `<svg viewBox="0 0 64 64" class="w-full h-full"><ellipse cx="32" cy="24" rx="16" ry="20" fill="#ff9ebb" /><path d="M32,44 Q28,53 34,60" stroke="#ffe8ee" stroke-width="1.6" fill="none" /></svg>`;
+        } else {
+          wrapper.innerHTML = `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="14" y="26" width="36" height="28" rx="4" fill="#ffe599" /><rect x="12" y="20" width="40" height="8" rx="3" fill="#ffd166" /><line x1="32" y1="20" x2="32" y2="54" stroke="#b51219" stroke-width="3" /></svg>`;
+        }
+        layer.appendChild(wrapper);
+      });
+    })();
+    // الباسورد السري (غيري كلمة "زوز" لأي باسورد تحبيه)
+    const CORRECT_PASSWORDS = ["3182019"];
+
+    function checkSitePassword() {
+      const input = document.getElementById("secretPassInput");
+      const gate = document.getElementById("passwordGate");
+      const card = document.getElementById("passwordCard");
+      const errorMsg = document.getElementById("passwordErrorMsg");
+      if (!input || !gate) return;
+
+      const entered = input.value.trim().toLowerCase();
+      const isValid = CORRECT_PASSWORDS.some((p) => p.toLowerCase() === entered);
+
+      if (isValid) {
+        if (errorMsg) errorMsg.textContent = "";
+        gate.classList.add("unlocked");
+
+        // إعادة تشغيل أنيميشن الصفحة الأولى بعد فتح القفل
+        const firstScreen = document.getElementById("screen-envelope");
+        if (firstScreen) {
+          firstScreen.classList.remove("active");
+          void firstScreen.offsetWidth;
+          firstScreen.classList.add("active");
+        }
+      } else {
+        if (errorMsg) errorMsg.textContent = "ولما انكد عليك يعني هتبقى مبسوط؟";
+        if (card) {
+          card.classList.remove("shake-error");
+          void card.offsetWidth;
+          card.classList.add("shake-error");
+        }
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      const gate = document.getElementById("passwordGate");
+      if (e.key === "Enter" && gate && !gate.classList.contains("unlocked")) {
+        e.preventDefault();
+        checkSitePassword();
+      }
+    });
+  </script>
+</body>
+</html>
